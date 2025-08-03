@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Feliz Cumpleaños</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  body {
+    margin: 0; padding: 0;
+    background: radial-gradient(circle at center, #ffe6f0, #ffccff);
+    font-family: 'Poppins', sans-serif;
+    color: #880e4f;
+    text-align: center;
+    position: relative;
+    height: 100vh;
+  }
+  #mensajeEspera {
+    font-size: 2em;
+    margin-top: 40px;
+    font-weight: 600;
+  }
+  #contador {
+    font-size: 4em;
+    font-weight: 700;
+    margin-top: 20px;
+    background: #ff4da6;
+    color: white;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px 40px;
+    border-radius: 25px;
+    box-shadow: 0 0 15px #ff99cc;
+  }
+  #btnFelicidades {
+    margin-top: 30px;
+    background: linear-gradient(to right, #ff80bf, #ff4da6);
+    border: none;
+    color: white;
+    padding: 18px 45px;
+    font-size: 1.5em;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+  }
+  #btnFelicidades:hover {
+    background: linear-gradient(to right, #ff4da6, #ff80bf);
+    transform: scale(1.05);
+  }
+  #mensajeBoton {
+    margin-top: 20px;
+    font-size: 1.7em;
+    color: #c2185b;
+    font-weight: 600;
+  }
+  #felizCumple {
+    display: none;
+  }
+  h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4.2em;
+    margin-top: 50px;
+    color: #d10068;
+    text-shadow: 2px 2px 8px #ff99cc;
+    animation: latir 1s infinite alternate;
+  }
+  @keyframes latir {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.07); }
+  }
+  .foto {
+    margin-top: 20px;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid #ff69b4;
+    box-shadow: 0 0 30px #ff99cc;
+  }
+  .mensaje {
+    font-size: 1.8em;
+    margin: 30px auto;
+    width: 85%;
+    background: rgba(255, 240, 245, 0.5);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 0 15px #ffcce6;
+  }
+  .botones {
+    margin-top: 40px;
+  }
+  button.fraseBtn {
+    background: linear-gradient(to right, #ff80bf, #ff4da6);
+    border: none;
+    color: white;
+    padding: 18px 35px;
+    margin: 12px;
+    font-size: 1.3em;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+  }
+  button.fraseBtn:hover {
+    background: linear-gradient(to right, #ff4da6, #ff80bf);
+    transform: scale(1.05);
+  }
+  #fraseContainer {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #fraseImg {
+    max-width: 180px;
+    width: 180px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px #ff80bf;
+    display: none;
+    flex-shrink: 0;
+  }
+  #fraseTexto {
+    font-size: 1.7em;
+    color: #c2185b;
+    font-style: italic;
+    margin-top: 0;
+    max-width: 300px;
+    text-align: left;
+    line-height: 1.3;
+  }
+  .corazon {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: white;
+    transform: rotate(45deg);
+    animation: flotar 6s infinite ease-in;
+    opacity: 0.7;
+    filter: drop-shadow(0 0 3px #ff80bf);
+  }
+  .corazon::before,
+  .corazon::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: white;
+    border-radius: 50%;
+  }
+  .corazon::before {
+    top: -15px;
+    left: 0;
+  }
+  .corazon::after {
+    left: -15px;
+    top: 0;
+  }
+  @keyframes flotar {
+    0% { bottom: 0; opacity: 0.8; }
+    100% { bottom: 100%; opacity: 0; transform: translateX(-50px) rotate(45deg); }
+  }
+
+  /* Media queries para móvil */
+  @media (max-width: 480px) {
+    body {
+      height: auto;
+      padding: 10px;
+    }
+    #mensajeEspera {
+      font-size: 1.4em;
+      margin-top: 25px;
+    }
+    #contador {
+      font-size: 2.5em;
+      padding: 15px 25px;
+      border-radius: 18px;
+      box-shadow: 0 0 10px #ff99cc;
+      margin-top: 15px;
+    }
+    #btnFelicidades {
+      font-size: 1.2em;
+      padding: 14px 30px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+    #mensajeBoton {
+      font-size: 1.3em;
+      margin-top: 15px;
+    }
+    h1 {
+      font-size: 2.8em;
+      margin-top: 35px;
+    }
+    .foto {
+      width: 180px;
+      height: 180px;
+      border-width: 4px;
+      box-shadow: 0 0 20px #ff99cc;
+      margin-top: 15px;
+    }
+    .mensaje {
+      font-size: 1.3em;
+      width: 95%;
+      padding: 15px 20px;
+      margin: 20px auto;
+      box-shadow: 0 0 10px #ffcce6;
+    }
+    .botones {
+      margin-top: 30px;
+    }
+    button.fraseBtn {
+      font-size: 1em;
+      padding: 12px 22px;
+      margin: 8px;
+      border-radius: 12px;
+    }
+    #fraseContainer {
+      flex-direction: column;
+    }
+    #fraseImg {
+      width: 90%;
+      max-width: 280px;
+      margin-bottom: 15px;
+    }
+    #fraseTexto {
+      font-size: 1.2em;
+      max-width: 90%;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .corazon {
+      width: 20px;
+      height: 20px;
+    }
+    .corazon::before,
+    .corazon::after {
+      width: 20px;
+      height: 20px;
+    }
+    .corazon::before {
+      top: -10px;
+      left: 0;
+    }
+    .corazon::after {
+      left: -10px;
+      top: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="mensajeEspera">Espera tu día, corazón ❤️</div>
+<div id="contador">Cargando...</div>
+<button id="btnFelicidades">🤍🤍🤍 Felicidades mi vidaa 🤍🤍🤍</button>
+<div id="mensajeBoton"></div>
+
+<div id="felizCumple">
+  <h1>💖 ¡Feliz Cumpleaños Cachetoncita de mi Vida! 💖</h1>
+  <img src="foto.jpg" class="foto" alt="Tu foto, mi amor" />
+  <div class="mensaje">
+    Mi cachetoncita linda, mujercita de mi corazonnnn!<br>
+    Feli cumpleaños blanquita bella, que este día seaaaa el mejor día de tus vidaa.<br>
+    Como han pasado los años :( ya eres un Mujerón , no dejes de hacer lo que mas te gusta mi amor , FELIZ 20 AÑITOS MI PRINCESAAAAAAA!!
+  </div>
+
+  <div style="font-size: 1.8em; color: #c2185b; margin-bottom: 15px;">
+    ¡Haz click en cada apodo, mi amor!  
+  </div>
+  
+  <div class="botones">
+    <button class="fraseBtn" onclick="mostrarFrase('frase1')">¡Mi vida!</button>
+    <button class="fraseBtn" onclick="mostrarFrase('frase2')">¡Mi mujer!</button>
+    <button class="fraseBtn" onclick="mostrarFrase('frase3')">¡Mujercita de mi vida!</button>
+    <button class="fraseBtn" onclick="mostrarFrase('frase4')">¡Mi niña bonita!</button>
+  </div>
+  
+  <div id="fraseContainer">
+    <img id="fraseImg" src="" alt="Foto de frase" />
+    <div id="fraseTexto"></div>
+  </div>
+
+  <audio id="miAudio" loop style="display:none;">
+    <source src="musica.mp3" type="audio/mpeg" />
+    Tu navegador no soporta audio HTML5.
+  </audio>
+</div>
+
+<script>
+  const fechaCumple = new Date(new Date().getFullYear(), 7, 5, 0, 0, 0); // 5 agosto, 00:00:00
+  const mensajeEspera = document.getElementById('mensajeEspera');
+  const contadorEl = document.getElementById('contador');
+  const felizCumple = document.getElementById('felizCumple');
+  const btnFelicidades = document.getElementById('btnFelicidades');
+  const mensajeBoton = document.getElementById('mensajeBoton');
+  const miAudio = document.getElementById('miAudio');
+
+  const frases = {
+    frase1: {
+      texto: "Ayy tu eres mi vida entera, espero que esos ojitos nunca dejen de brillar amor mioo mi chiquita bella.",
+      img: "foto1.jpg"
+    },
+    frase2: {
+      texto: "Mujercita de mi vida! Eres la mujer que quierooo en mi vida la chica que masss amoooo mi chiquita bella mujercita de mi corazonnnnn!",
+      img: "foto2.jpg"
+    },
+    frase3: {
+      texto: "Mi reina!! Feliz cumpleaños!!! Esperooo estar en muchos más cumpleaños junto a tii!",
+      img: "foto3.jpg"
+    },
+    frase4: {
+      texto: "Mi niña bonita que tengas un hermoso día! Que diosito te siga bendiciendo! Que sigas siendo esa mujer que a pesar de los problemas siempre se rieee esa sonrisa esa carita es lo mejor mi vidaaaa te amo te amooo nunca olvides que te amooooo.",
+      img: "foto4.jpg"
+    }
+  };
+
+  function mostrarFrase(id) {
+    const fraseObj = frases[id];
+    const imgEl = document.getElementById("fraseImg");
+    const textoEl = document.getElementById("fraseTexto");
+    if(fraseObj){
+      imgEl.src = fraseObj.img;
+      imgEl.style.display = "block";
+      textoEl.textContent = fraseObj.texto;
+    } else {
+      imgEl.style.display = "none";
+      textoEl.textContent = "";
+    }
+  }
+
+  function crearCorazon() {
+    const corazon = document.createElement('div');
+    corazon.classList.add('corazon');
+    corazon.style.left = Math.random() * 100 + 'vw';
+    corazon.style.animationDuration = (Math.random() * 3 + 4) + 's';
+    document.body.appendChild(corazon);
+    setTimeout(() => corazon.remove(), 7000);
+  }
+  setInterval(crearCorazon, 300);
+
+  btnFelicidades.addEventListener('click', () => {
+    const ahora = new Date();
+    if (ahora >= fechaCumple) {
+      mensajeEspera.style.display = 'none';
+      contadorEl.style.display = 'none';
+      btnFelicidades.style.display = 'none';
+      mensajeBoton.textContent = '';
+      felizCumple.style.display = 'block';
+      miAudio.play().catch(() => {
+        console.log("Reproduce la música manualmente si no empieza.");
+      });
+    } else {
+      mensajeBoton.textContent = 'Espera a tu día, corazón ❤️';
+    }
+  });
+
+  function actualizarContador() {
+    const ahora = new Date();
+    const diferencia = fechaCumple - ahora;
+
+    if (diferencia <= 0) {
+      mensajeEspera.style.display = 'none';
+      contadorEl.style.display = 'none';
+      mensajeBoton.textContent = '';
+      return;
+    }
+
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+    const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+    contadorEl.textContent = `${dias}d ${horas.toString().padStart(2,'0')}h ${minutos.toString().padStart(2,'0')}m ${segundos.toString().padStart(2,'0')}s`;
+  }
+
+  actualizarContador();
+  setInterval(actualizarContador, 1000);
+</script>
+
+</body>
+</html>
